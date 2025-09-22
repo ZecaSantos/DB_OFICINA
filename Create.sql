@@ -78,3 +78,74 @@ ADD CONSTRAINT FK_CARRO
 FOREIGN kEY(Id_Carro)
 REFERENCES CARRO(IdCarro);
 
+-- 
+-- --------------------------------DEFININDO O BACKUP--------------------------------------------
+-- 
+
+-- CRIANDO AS TRIGGERS DE BACKUP
+
+-- INSERTS
+
+CREATE TRIGGER BKP_CLIENTE_INS
+AFTER INSERT ON CLIENTE
+FOR EACH ROW 
+BEGIN
+
+    INSERT INTO BACKUP.BKP_CLIENTE(NULL,NEW.IDCLIENTE,NEW.NOME,NEW.SEXO.NEW.ID_CARRO,EVENTO);
+
+END
+$
+------------------------------------------------------------------
+
+CREATE TRIGGER BKP_TELEFONE_INS
+AFTER INSERT ON TELEFONE
+FOR EACH ROW
+BEGIN
+
+    INSERT INTO BACKUP.BKP_TELEFONE(NULL,NEW.IDTELEFONE,NEW.Tipo,NEW.NUMERO,NEW.ID_CLIENTE,EVENTO);
+
+END
+$
+--------------------------------------------------------------------
+
+CREATE TRIGGER BKP_MARCA_INS
+AFTER INSERT ON MARCA
+FOR EACH ROW
+BEGIN
+
+    INSERT INTO BACKUP.BKP_MARCA(NULL,NEW.IDMARCA,NEW.MARCA);
+
+END
+$
+
+--  
+-- CRIANDO AS TABELAS DE BACKUP
+-- 
+
+CREATE DATABASE BACKUP;
+USE BACKUP;
+
+CREATE TABLE BKP_CLIENTE(
+    IDBACKUP INTO PRIMARY KEY AUTO INCREMENT,
+    IdCliente int,
+    Nome varchar(30) Not Null,
+    Sexo enum('M','F') Not Null,
+    Id_Carro int unique,
+    EVENTO CHAR(1)
+);
+
+CREATE TABLE BKP_TELEFONE(
+    IDBACKUP INTO PRIMARY KEY AUTO_INCREMENT,
+    IdTelefone int,
+    Tipo enum('CEL','RES','COM') Not Null,
+    Numero varchar(30) Not Null,
+    Id_Cliente int,
+    EVENTO CHAR(1)
+);
+
+CREATE TABLE BKP_MARCA(
+    IDBACKUP INTO PRIMARY KEY AUTO_INCREMENT,
+    IdMarca int,
+    MARCA varchar(30) unique
+);
+
